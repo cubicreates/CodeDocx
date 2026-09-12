@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://codedocx.dev/schemas/template.schema.json",
+  "title": "CodeDocx Template Configuration",
+  "description": "Configuration schema for CodeDocx assignment reports, styling tokens, and layout blocks.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema URI for validation."
+    },
+    "templateName": {
+      "type": "string",
+      "description": "Human-readable name of the template.",
+      "default": "Default Academic Submission"
+    },
+    "author": {
+      "type": "string",
+      "description": "Default author name."
+    },
+    "styling": {
+      "type": "object",
+      "description": "Typography, color palette, and margin configurations for the generated Word document.",
+      "properties": {
+        "fontFamily": {
+          "type": "string",
+          "default": "Calibri",
+          "description": "Document primary typography (e.g. Times New Roman, Calibri, Arial)."
+        },
+        "codeFontFamily": {
+          "type": "string",
+          "default": "Consolas",
+          "description": "Monospace typography for code blocks and terminal output."
+        },
+        "primaryColor": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{6}$",
+          "default": "003366",
+          "description": "Six-character hex color code (without #) used for headings and accents."
+        },
+        "secondaryColor": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{6}$",
+          "default": "4A5568",
+          "description": "Six-character hex color code used for subtitles and borders."
+        },
+        "codeTheme": {
+          "type": "string",
+          "default": "base16-ocean.dark",
+          "description": "Syntax highlighting theme (e.g. base16-ocean.dark, Solarized (dark), InspiredGitHub)."
+        },
+        "pageMargins": {
+          "type": "object",
+          "description": "Page margins in twips (1/20th of a point; 1440 = 1 inch).",
+          "properties": {
+            "top": { "type": "integer", "default": 1440 },
+            "bottom": { "type": "integer", "default": 1440 },
+            "left": { "type": "integer", "default": 1440 },
+            "right": { "type": "integer", "default": 1440 }
+          },
+          "required": ["top", "bottom", "left", "right"]
+        }
+      },
+      "required": ["fontFamily", "primaryColor"]
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Key-value pairs displayed in the document metadata / student header table.",
+      "properties": {
+        "institution": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "subject": { "type": "string" },
+        "semester": { "type": "string" },
+        "assignmentTitle": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "blocks": {
+      "type": "array",
+      "description": "Ordered sequence of content blocks to assemble into the report.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "header",
+              "metadata_table",
+              "section",
+              "code_snapshot",
+              "execution_output",
+              "plot_gallery",
+              "web_preview",
+              "mobile_preview",
+              "markdown"
+            ]
+          },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "windowChrome": { "type": "boolean", "default": true },
+          "lineNumbers": { "type": "boolean", "default": true },
+          "theme": { "type": "string" }
+        },
+        "required": ["type"]
+      }
+    }
+  },
+  "required": ["templateName", "styling"]
+}

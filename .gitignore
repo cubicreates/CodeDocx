@@ -1,0 +1,58 @@
+# Binaries and build outputs
+bin/
+dist/
+out/
+build/
+target/
+*.exe
+*.dll
+*.so
+*.dylib
+*.vsix
+
+# Rust
+core-rust/target/
+**/*.rs.bk
+
+# Go
+supervisor-go/vendor/
+*.test
+*.prof
+
+# Node / TypeScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.eslintcache
+extension-ts/dist/
+extension-ts/out/
+extension-ts/node_modules/
+
+# Generated Documents
+*.docx
+!examples/**/*.docx
+*.png
+!media/**/*.png
+!extension-ts/media/**/*.png
+
+# Temporary and Cache directories
+.cache/
+tmp/
+temp/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE and Editor Files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+Thumbs.db
